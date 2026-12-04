@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>控制台 {{ console_id }} · 灯光交接演练</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="console" data-console="{{ console_id }}">
+  <header class="console-head">
+    <h1>控制台 <span id="console-id">{{ console_id }}</span></h1>
+    <span id="role-badge" class="badge">连接中…</span>
+  </header>
+
+  <section class="lamp-panel">
+    <div class="lamp" id="lamp" title="样例灯">
+      <div class="lamp-glow" id="lamp-glow"></div>
+      <span class="lamp-label">样例灯</span>
+    </div>
+    <div class="lamp-meta">
+      <div class="metric">
+        <span class="metric-label">灯光亮度</span>
+        <span class="metric-value"><span id="brightness">--</span>%</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">当前控灯</span>
+        <span class="metric-value" id="controller">-</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">等待接手</span>
+        <span class="metric-value" id="pending">无</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">授权版本 epoch</span>
+        <span class="metric-value" id="epoch">-</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="fader-panel">
+    <div class="fader-wrap">
+      <input type="range" id="fader" min="0" max="100" step="0.5" value="50"
+             orient="vertical" aria-label="灯光推杆">
+      <div class="fader-scale">
+        <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+      </div>
+    </div>
+    <div class="fader-side">
+      <div class="metric">
+        <span class="metric-label">本台推杆位置</span>
+        <span class="metric-value"><span id="fader-value">50</span>%</span>
+      </div>
+      <p class="fader-hint" id="fader-hint">推杆动作会按拖动顺序发往服务端。</p>
+    </div>
+  </section>
+
+  <section class="actions">
+    <button id="btn-authorize" class="btn btn-primary" disabled>授权另一台接手</button>
+    <button id="btn-revoke" class="btn btn-warn" disabled>撤回授权</button>
+  </section>
+
+  <section class="log-panel">
+    <h2>事件日志</h2>
+    <ul id="event-log"></ul>
+  </section>
+</main>
+
+<script>
+  window.CONSOLE_ID = {{ console_id | tojson }};
+</script>
+<script src="{{ url_for('static', filename='console.js') }}"></script>
+</body>
+</html>

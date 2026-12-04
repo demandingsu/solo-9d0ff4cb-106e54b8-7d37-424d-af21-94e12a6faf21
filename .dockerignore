@@ -1,0 +1,7 @@
+.git
+.pydeps
+__pycache__
+*.pyc
+tests/__pycache__
+.venv
+README.md

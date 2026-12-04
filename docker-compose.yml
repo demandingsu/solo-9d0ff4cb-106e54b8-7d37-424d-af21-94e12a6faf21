@@ -1,0 +1,8 @@
+services:
+  lighting-drill:
+    build: .
+    image: theater-lighting-drill:latest
+    container_name: theater-lighting-drill
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

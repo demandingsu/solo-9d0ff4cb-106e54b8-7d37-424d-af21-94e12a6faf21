@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>剧场灯光交接演练</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="landing">
+  <h1>剧场灯光交接演练</h1>
+  <p class="hint">请在两个标签页分别打开 A、B 两台控制台（同一盏样例灯）。</p>
+  <div class="console-links">
+    {% for c in consoles %}
+    <a class="console-card" href="{{ url_for('console_page', console_id=c) }}" target="_blank">
+      <span class="console-name">控制台 {{ c }}</span>
+      <span class="console-sub">新标签页打开</span>
+    </a>
+    {% endfor %}
+  </div>
+  <form method="post" action="{{ url_for('api_reset') }}" class="reset-form"
+        onsubmit="fetch(this.action,{method:'POST'}).then(()=>location.reload());return false;">
+    <button type="submit" class="btn btn-ghost">复位演练</button>
+  </form>
+</main>
+</body>
+</html>
